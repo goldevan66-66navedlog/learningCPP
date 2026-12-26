@@ -6,6 +6,7 @@ heading to help catch return type errors or paramter type errors*/
 #include <iostream>
 
 #include "add.h"
+#include "io.h"
 
 // int getValueFromUser() {
 //     std::cout << "Enter an integer: ";
@@ -15,7 +16,22 @@ heading to help catch return type errors or paramter type errors*/
 // }
 
 // int doubleNumber(int x) { return x * 2; }
-int getInteger();
+// int getInteger();
+
+// int readNumber() {
+//     std::cout << "Enter an integer: ";
+//     int x{};
+//     std::cin >> x;
+//     return x;
+// }
+
+// void writeAnswer(int num) {
+//     std::cout << "Your number added together is: " << num << '\n';
+// }
+
+// adding forward declarations
+// int readNumber();
+// void writeAnswer(int x);
 
 int main() {
     /*
@@ -128,9 +144,12 @@ int main() {
     Program that uses 2 files, the main and  another file that has a function
     */
 
-    int x{getInteger()};
-    int y{getInteger()};
-    std::cout << x << " + " << y << " is " << add(x, y) << '\n';
+    // int x{getInteger()};
+    // int y{getInteger()};
+    // std::cout << x << " + " << y << " is " << add(x, y) << '\n';
+    int x{readNumber()};
+    int y{readNumber()};
+    writeAnswer(x + y);
     return 0;
 }
 
