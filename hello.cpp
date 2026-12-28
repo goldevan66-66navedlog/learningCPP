@@ -8,6 +8,8 @@ heading to help catch return type errors or paramter type errors*/
 #include "add.h"
 #include "io.h"
 
+// on off switch for debugging
+
 // int getValueFromUser() {
 //     std::cout << "Enter an integer: ";
 //     int num{};
