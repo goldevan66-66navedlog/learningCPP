@@ -3,10 +3,14 @@ header, 3rd party header, standard library headers. It is conventiontial to name
 the header the same thing as the file it is supposed to be heading, it is
 important to also add the the paired header to the file it is supposed to be
 heading to help catch return type errors or paramter type errors*/
+#include <climits>
+#include <cstdint>
+#include <iomanip>
 #include <iostream>
 
 #include "add.h"
 #include "io.h"
+// #include <cstddef> // have this header to include the std::size_t unsigned integer data type from the standard library
 
 // on off switch for debugging
 
@@ -149,9 +153,96 @@ int main() {
     // int x{getInteger()};
     // int y{getInteger()};
     // std::cout << x << " + " << y << " is " << add(x, y) << '\n';
-    int x{readNumber()};
-    int y{readNumber()};
-    writeAnswer(x + y);
+    // int x{readNumber()};
+    // int y{readNumber()};
+    // writeAnswer(x + y);
+
+    //////////////////////////////////////////////////////////////////////////////
+    /*
+    This program looks at the size of function
+    */
+    // std::cout << std::setw(16) << "bool: " << sizeof(bool) << " bytes\n";
+    // std::cout << std::setw(16) << "char: " << sizeof(char) << " bytes\n";
+    // std::cout << std::setw(16) << "short: " << sizeof(short) << " bytes\n";
+    // std::cout << std::setw(16) << "int: " << sizeof(int) << " bytes\n";
+    // std::cout << std::setw(16) << "long: " << sizeof(long) << " bytes\n";
+    // std::cout << std::setw(16) << "long long: " << sizeof(long long) << "
+    // bytes\n"; std::cout << std::setw(16) << "float: " << sizeof(float) << "
+    // bytes\n"; std::cout << std::setw(16) << "double: " << sizeof(double) << "
+    // bytes\n"; std::cout << std::setw(16) << "long double: " << sizeof(long
+    // double) << " bytes\n";
+
+    //////////////////////////////////////////////////////////////////////////////
+    /*
+    This program looks signed and unsigned integers
+    */
+    // unsigned short x{65535};
+    // std::cout << "x was: " << x << '\n';
+
+    // x = 65536;
+    // std::cout << "x is now: " << x << '\n';
+
+    // x = 65537;
+    // std::cout << "x is now: " << x << '\n';
+
+    // x = 0;
+    // std::cout << "x is now: " << x << '\n';
+
+    // x = x - 1;
+    // std::cout << "x is now: " << x << '\n';
+
+    // x = x - 2;
+    // std::cout << "x is now: " << x << '\n';
+
+    //////////////////////////////////////////////////////////////////////////////
+    /*
+    This program uses fixed-width integers -> use with integral type that has
+    guaranteed range
+    */
+
+    // std::int32_t x{32767};  // always a 32-bit integer
+    // x = x + 1;
+    // std::cout << x << '\n';
+
+    //////////////////////////////////////////////////////////////////////////////
+    /*
+    This program uses fast and least types where fast is the fastest integer
+    type by the cpu and least will give you the slowest
+
+    Prefer int when the size of the integer doesn’t matter (e.g. the number will
+    always fit within the range of a 2-byte signed integer). For example, if you’re
+    asking the user to enter their age, or counting from 1 to 10, it doesn’t matter
+    whether int is 16-bits or 32-bits (the numbers will fit either way). This will
+    cover the vast majority of the cases you’re likely to run across. 
+
+    Prefer std::int#_t when storing a quantity that needs a guaranteed range. 
+
+    Prefer std::uint#_t when doing bit manipulation or well-defined wrap-around behavior is
+    required (e.g. for cryptography or random number generation). 
+    
+
+    Avoid the following when possible:
+
+    short and long integers (prefer a fixed-width integer type instead).
+
+    The fast and least integral types (prefer a fixed-width integer type instead).
+
+    Unsigned types for holding quantities (prefer a signed integer type instead).
+
+    The 8-bit fixed-width integer types (prefer a 16-bit fixed-width integer type
+    instead). Any compiler-specific fixed-width integers (for example, Visual Studio
+    defines __int8, __int16, etc…)
+    */
+    // std::cout << "least 8: " << sizeof(std::int_least8_t) * 8 << " bits\n";
+    // std::cout << "least 16: " << sizeof(std::int_least16_t) * 8 << " bits\n";
+    // std::cout << "least 32: " << sizeof(std::int_least32_t) * 8 << " bits\n";
+    // std::cout << '\n';
+    // std::cout << "fast 8: " << sizeof(std::int_fast8_t) * 8 << " bits\n";
+    // std::cout << "fast 16: " << sizeof(std::int_fast16_t) * 8 << " bits\n";
+    // std::cout << "fast 32: " << sizeof(std::int_fast32_t) * 8 << " bits\n";
+
+    
+
     return 0;
 }
 
