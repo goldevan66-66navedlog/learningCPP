@@ -5,12 +5,14 @@ important to also add the the paired header to the file it is supposed to be
 heading to help catch return type errors or paramter type errors*/
 #include <climits>
 #include <cstdint>
-#include <iomanip>
+#include <iomanip>  //output manipulator to set things
 #include <iostream>
+#include <limits>  // used for printing floating point types
 
 #include "add.h"
 #include "io.h"
-// #include <cstddef> // have this header to include the std::size_t unsigned integer data type from the standard library
+// #include <cstddef> // have this header to include the std::size_t unsigned
+// integer data type from the standard library
 
 // on off switch for debugging
 
@@ -210,28 +212,31 @@ int main() {
     type by the cpu and least will give you the slowest
 
     Prefer int when the size of the integer doesn’t matter (e.g. the number will
-    always fit within the range of a 2-byte signed integer). For example, if you’re
-    asking the user to enter their age, or counting from 1 to 10, it doesn’t matter
-    whether int is 16-bits or 32-bits (the numbers will fit either way). This will
-    cover the vast majority of the cases you’re likely to run across. 
+    always fit within the range of a 2-byte signed integer). For example, if
+    you’re asking the user to enter their age, or counting from 1 to 10, it
+    doesn’t matter whether int is 16-bits or 32-bits (the numbers will fit
+    either way). This will cover the vast majority of the cases you’re likely to
+    run across.
 
-    Prefer std::int#_t when storing a quantity that needs a guaranteed range. 
+    Prefer std::int#_t when storing a quantity that needs a guaranteed range.
 
-    Prefer std::uint#_t when doing bit manipulation or well-defined wrap-around behavior is
-    required (e.g. for cryptography or random number generation). 
-    
+    Prefer std::uint#_t when doing bit manipulation or well-defined wrap-around
+    behavior is required (e.g. for cryptography or random number generation).
+
 
     Avoid the following when possible:
 
     short and long integers (prefer a fixed-width integer type instead).
 
-    The fast and least integral types (prefer a fixed-width integer type instead).
+    The fast and least integral types (prefer a fixed-width integer type
+    instead).
 
-    Unsigned types for holding quantities (prefer a signed integer type instead).
+    Unsigned types for holding quantities (prefer a signed integer type
+    instead).
 
-    The 8-bit fixed-width integer types (prefer a 16-bit fixed-width integer type
-    instead). Any compiler-specific fixed-width integers (for example, Visual Studio
-    defines __int8, __int16, etc…)
+    The 8-bit fixed-width integer types (prefer a 16-bit fixed-width integer
+    type instead). Any compiler-specific fixed-width integers (for example,
+    Visual Studio defines __int8, __int16, etc…)
     */
     // std::cout << "least 8: " << sizeof(std::int_least8_t) * 8 << " bits\n";
     // std::cout << "least 16: " << sizeof(std::int_least16_t) * 8 << " bits\n";
@@ -241,7 +246,44 @@ int main() {
     // std::cout << "fast 16: " << sizeof(std::int_fast16_t) * 8 << " bits\n";
     // std::cout << "fast 32: " << sizeof(std::int_fast32_t) * 8 << " bits\n";
 
-    
+    ///////////////////////////////////////////////////////////////////////////////
+    /*
+    This program looks at floating point data types, demonstrates floating point
+    errors
+    */
+    // std::cout << std::boolalpha;  // prints bool as true or false rather 1 or
+    // 0 std::cout << "float: " << std::numeric_limits<float>::is_iec559 <<
+    // '\n'; std::cout << "double: " << std::numeric_limits<double>::is_iec559
+    // << '\n'; std::cout << "long double: " << std::numeric_limits<long
+    // double>::is_iec559
+    //           << '\n';
+
+    // std::cout << std::setprecision(17);  // setting to 17 digits of precision
+    // std::cout << 3.33333333333333333333333f << '\n';
+    // std::cout << 3.33333333333333333333333 << '\n';
+
+    ////////////////////////////////////////////////////////////////////////////
+    /*
+    This program looks at special floating point values like zero, nan, positive
+    infinity and negative infinity
+    */
+
+    double zero{0.0};
+
+    double posinf{5.0 / zero};
+    std::cout << posinf << '\n';
+
+    double neginf{-5.0 / zero};
+    std::cout << neginf << '\n';
+
+    double z1{0.0 / posinf};
+    std::cout << z1 << '\n';
+
+    double z2{0.0 / neginf};
+    std::cout << z2 << '\n';
+
+    double nan{zero / zero};
+    std::cout << nan << '\n';
 
     return 0;
 }
