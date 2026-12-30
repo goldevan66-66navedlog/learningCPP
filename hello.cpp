@@ -26,6 +26,47 @@ heading to help catch return type errors or paramter type errors*/
 // int doubleNumber(int x) { return x * 2; }
 // int getInteger();
 
+void simpleCalc(char c, double x, double y) {
+    if (c == '+')
+        std::cout << x << " + " << y << " is " << x + y << "\n";
+    else if (c == '-')
+        std::cout << x << " - " << y << " is " << x - y << "\n";
+    else if (c == '*')
+        std::cout << x << " * " << y << " is " << x * y << "\n";
+    else if (c == '/')
+        std::cout << x << " / " << y << " is " << x / y << "\n";
+    else
+        std::cout << "\n";
+}
+//calaculate an objects distance from the ground given some inital height and how many seconds have passed
+void fallingBall(int h, int s) { 
+    double fall{h - 9.8 * s * s * .5}; 
+
+    if(fall > 0)
+        std::cout << "At " << s << " seconds, the ball is at the height: " << fall << " meters\n";
+    else
+        std::cout << "At " << s << " seconds, the ball is on the ground.\n";
+}
+
+// int printAscii(int c){
+//     return c;
+// }
+
+// int printChar(char c){
+//     return c;
+// }
+// bool isPrime(int x) {
+//     if (x == 2)
+//         return true;
+//     else if (x == 3)
+//         return true;
+//     else if (x == 5)
+//         return true;
+//     else if (x == 7)
+//         return true;
+//     else
+//         return false;
+// }
 // int readNumber() {
 //     std::cout << "Enter an integer: ";
 //     int x{};
@@ -268,22 +309,95 @@ int main() {
     infinity and negative infinity
     */
 
-    double zero{0.0};
+    // double zero{0.0};
 
-    double posinf{5.0 / zero};
-    std::cout << posinf << '\n';
+    // double posinf{5.0 / zero};
+    // std::cout << posinf << '\n';
 
-    double neginf{-5.0 / zero};
-    std::cout << neginf << '\n';
+    // double neginf{-5.0 / zero};
+    // std::cout << neginf << '\n';
 
-    double z1{0.0 / posinf};
-    std::cout << z1 << '\n';
+    // double z1{0.0 / posinf};
+    // std::cout << z1 << '\n';
 
-    double z2{0.0 / neginf};
-    std::cout << z2 << '\n';
+    // double z2{0.0 / neginf};
+    // std::cout << z2 << '\n';
 
-    double nan{zero / zero};
-    std::cout << nan << '\n';
+    // double nan{zero / zero};
+    // std::cout << nan << '\n';
+
+    ///////////////////////////////////////////////////////////////////////////
+    /*
+    Writing a program that prints out whether a number 0-9 is a prime number or
+    not
+    */
+    // std::cout << "Enter a number: ";
+    // int x{};
+    // std::cin >> x;
+
+    // if(isPrime(x))
+    //     std::cout << "The digit is prime\n";
+    // else
+    //     std::cout << "The digit is not prime\n";
+
+    ////////////////////////////////////////////////////////////////////////////
+    /*
+    This program aims to take a single character as input from the user and
+    print out the value of the ascii code
+    */
+
+    // std::cout << "Enter a single character: ";
+    // char chr{};
+    // std::cin >> chr;
+    // std::cout << "You entered " << chr << " which has the ASCII code " <<
+    // static_cast<int>(chr) << ".\n";
+
+    // std::cout << "Enter a single character: ";
+    // std::cin >> chr;
+    // std::cout << "You entered " << chr << " which has the ASCII code " <<
+    // printAscii(chr) << ".\n";
+
+    // std::cout << "Enter a number 0-127: ";
+    // std::cin >> chr;
+    // std::cout << "You entered " << chr << " which has the ASCII code " <<
+    // printChar(chr) << ".\n";
+
+    /////////////////////////////////////////////////////////////////////////////
+    /*
+    This program aims to take in 2 doubles an some operation +,-,*,/ and perform
+    a simple calculation
+    */
+
+    // std::cout << "Enter a double value: ";
+    // double x{};
+    // std::cin >> x;
+
+    // std::cout << "Enter a double value: ";
+    // double y{};
+    // std::cin >> y;
+
+    // std::cout << "Enter +, -, *, or /: ";
+    // char oper{};
+    // std::cin >> oper;
+
+    // simpleCalc(oper, x, y);
+
+    /////////////////////////////////////////////////////////////////////////////////////////////////////
+    /*
+    This programs aims to simulate a ball being dropped from x hiehgt and
+    calculate how far off the ground it is after each second starting at 0 and
+    going to 5
+    */
+    std::cout << "Enter the height of the tower in meters: ";
+    int tower{};
+    std::cin >> tower;
+
+    fallingBall(tower,0);
+    fallingBall(tower,1);
+    fallingBall(tower,2);
+    fallingBall(tower,3);
+    fallingBall(tower,4);
+    fallingBall(tower,5);
 
     return 0;
 }
